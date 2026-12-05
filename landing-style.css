@@ -944,14 +944,14 @@ RESPONSIVE PROJECTS
 }
 
 /* ==================================================
-SERVICE REQUEST HERO SECTION (SAMAKAN DENGAN SERVICES & PROJECTS)
+SERVICE REQUEST HERO SECTION
 ================================================== */
 .request-hero {
-    min-height: 60vh; /* ← Samakan dengan Services/Projects */
+    min-height: 60vh; 
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 100px 7% 80px; /* ← Samakan padding */
+    padding: 100px 7% 80px; 
     text-align: center;
     background-image: linear-gradient(rgba(25, 35, 25, 0.65), rgba(25, 35, 25, 0.65)), url('Image/image1.jpg');
     background-size: cover;
@@ -984,7 +984,7 @@ SERVICE REQUEST HERO SECTION (SAMAKAN DENGAN SERVICES & PROJECTS)
     font-size: 18px; /* ← Samakan dengan Services/Projects */
     color: #d0d9c8; /* ← Samakan warna */
     font-weight: 300;
-    font-style: italic; /* ← Tambahkan italic seperti Services/Projects */
+    font-style:normal ;
     max-width: 600px; /* ← Samakan max-width */
     margin: 0 auto; /* ← Pastikan center */
     line-height: 1.5;

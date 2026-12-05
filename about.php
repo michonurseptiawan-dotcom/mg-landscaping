@@ -12,8 +12,8 @@ HERO SECTION
         <h1><?php echo ($lang == 'id') ? 'Tentang Kami' : 'About Us'; ?></h1>
         <p class="hero-tagline">
             <?php echo ($lang == 'id') 
-                ? 'Hortikulturis — Desain & Pembangunan Lanskap' 
-                : 'Horticulturist — Landscape Design and Build'; 
+                ? 'Desain & Pembangunan Lanskap' 
+                : 'Landscape Design and Build'; 
             ?>
         </p>
         <p class="hero-description">
@@ -30,7 +30,7 @@ OUR STORY SECTION
 ========================================== -->
 <section class="our-story">
     <div class="story-image">
-        <img src="Image/image1.jpg" alt="MG Landscaping Team">
+        <img src="Image/image3.jpeg" alt="MG Landscaping Team">
     </div>
     <div class="story-content">
         <span class="section-label">OUR STORY</span>
@@ -71,7 +71,7 @@ OUR TEAM SECTION
                 <i class="fa-solid fa-user"></i>
             </div>
             <h3><?php echo ($lang == 'id') ? 'Direktur' : 'Director'; ?></h3>
-            <p class="team-name">Nurul Surya Wandani, SP</p>
+            <p class="team-name">Wandani, SP</p>
         </div>
         <div class="team-card">
             <div class="team-photo">
@@ -85,7 +85,7 @@ OUR TEAM SECTION
                 <i class="fa-solid fa-user"></i>
             </div>
             <h3><?php echo ($lang == 'id') ? 'Arsitek Lanskap' : 'Landscape Architect'; ?></h3>
-            <p class="team-name">Sandra Devi Maharani, SP</p>
+            <p class="team-name">Sandra, SP</p>
         </div>
     </div>
 </section>
