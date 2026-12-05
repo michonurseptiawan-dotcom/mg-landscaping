@@ -38,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ================================================== */
     if ($result->num_rows === 1) {
         $user = $result->fetch_assoc();
-        if ($password === $user["password"]) {
+        if (password_verify($password, $user["password"])) {
             $_SESSION["admin_username"] = $user["username"];
             $_SESSION["admin_role"] = $user["role"];
             header("Location: dashboard.php");
