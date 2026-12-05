@@ -1,0 +1,1535 @@
+/* =========================
+RESET & BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    /* Font modern ala Apple/iOS */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #263326;
+    background-color: #f8f7f2;
+    line-height: 1.6;
+}
+
+/* =========================
+NAVBAR (EFEK IPHONE / GLASSMORPHISM)
+========================= */
+.navbar {
+    width: 100%;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    /* 🌟 KUNCI EFEK KACA BURAM 🌟 */
+    background-color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 60px; /* Sesuaikan tinggi logo */
+    width: auto;
+    object-fit: contain;
+    transform: scale(1.3);  /* ← Perbesar visual 30% */
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a:not(.admin-btn):not(.lang-switch a) {
+    text-decoration: none;
+    color: #263326;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:not(.admin-btn):not(.lang-switch a):hover {
+    color: #71845f;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: 10px;
+}
+
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lang-switch a {
+    text-decoration: none;
+    color: #889288;
+    transition: color 0.3s;
+}
+
+.lang-switch a.active {
+    color: #263326;
+}
+
+.lang-switch .divider {
+    color: #d0d5d0;
+}
+
+.admin-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #263326;
+    color: white !important;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.admin-btn:hover {
+    background-color: #71845f;
+    transform: translateY(-2px);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #263326;
+    cursor: pointer;
+}
+
+/* =========================
+HERO SECTION
+========================= */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 7%;
+    background-image: linear-gradient(rgba(25, 35, 25, 0.55), rgba(25, 35, 25, 0.55)), url('Image/image1.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 700px;
+    color: white;
+}
+
+.hero-subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    display: block;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 600px;
+    font-size: 17px;
+    margin-bottom: 35px;
+    color: #e0e0e0;
+}
+
+/* =========================
+BUTTONS
+========================= */
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #71845f;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+    border-radius: 4px;
+}
+
+.btn:hover {
+    background-color: #566747;
+}
+
+/* =========================
+ABOUT SECTION
+========================= */
+.about {
+    padding: 120px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.about-content {
+    max-width: 600px;
+}
+
+.section-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #71845f;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.about h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.about-content p {
+    margin-bottom: 20px;
+    color: #5d665d;
+}
+
+/* =========================
+VALUES SECTION
+========================= */
+.values {
+    padding: 100px 7%;
+    background-color: #eef0e9;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 60px;
+}
+
+.section-heading h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.value-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.value-card {
+    background-color: white;
+    padding: 40px;
+    min-height: 250px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    transition: all 0.3s ease; /* Menambahkan transisi halus */
+}
+
+/* Efek saat mouse diarahkan (Hover) */
+.value-card:hover {
+    transform: translateY(-8px); /* Kartu naik ke atas */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08); /* Bayangan menebal */
+}
+
+.value-number {
+    font-size: 14px;
+    color: #71845f;
+    margin-bottom: 30px;
+    display: block;
+    font-weight: bold;
+}
+
+.value-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.value-card p {
+    color: #687068;
+}
+
+/* =========================
+CTA SECTION
+========================= */
+.cta {
+    padding: 120px 7%;
+    text-align: center;
+    background-image: linear-gradient(rgba(25, 40, 27, 0.78), rgba(25, 40, 27, 0.78)), url('Image/image1.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.cta-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.cta .section-label {
+    color: #b5c3a7;
+}
+
+.cta h2 {
+    margin-bottom: 20px;
+    font-size: 42px;
+}
+
+.cta p {
+    margin-bottom: 35px;
+    color: #d7ddd3;
+    font-size: 17px;
+}
+
+/* =========================
+FOOTER
+========================= */
+footer {
+    background-color: #182218;
+    color: white;
+    padding: 50px 7% 25px;
+}
+
+.footer-content {
+    margin-bottom: 40px;
+}
+
+.footer-content h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.footer-content p {
+    color: #aeb6aa;
+}
+
+.footer-bottom {
+    border-top: 1px solid #394339;
+    padding-top: 20px;
+}
+
+.footer-bottom p {
+    color: #899189;
+    font-size: 13px;
+}
+
+/* =========================
+RESPONSIVE (MOBILE)
+========================= */
+@media (max-width: 900px) {
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 20px 7%;
+        gap: 20px;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        display: none; /* Sembunyikan default */
+    }
+
+    .nav-links.active {
+        display: flex; /* Tampilkan saat class active ditambahkan via JS */
+    }
+
+    .nav-actions {
+        margin-left: 0;
+        margin-top: 10px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .hero h1 { font-size: 48px; }
+    .about { grid-template-columns: 1fr; padding: 80px 7%; }
+    .value-container { grid-template-columns: 1fr; }
+    .about h2, .section-heading h2, .cta h2 { font-size: 32px; }
+}
+
+/* =========================
+ABOUT HERO SECTION (SAMAKAN DENGAN SERVICES)
+========================= */
+.about-hero {
+    min-height: 60vh; /* ← Dikurangi dari 70vh */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 7% 80px;
+    text-align: center;
+    background-image: linear-gradient(rgba(25, 35, 25, 0.65), rgba(25, 35, 25, 0.65)), url('Image/image1.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.about-hero-content {
+    max-width: 800px;
+}
+
+.about-hero .section-label {
+    color: #d0d9c8;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.about-hero h1 {
+    font-size: 64px; /* ← Samakan dengan Services */
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    font-weight: 700;
+}
+
+.about-hero .hero-tagline {
+    font-size: 18px;
+    font-style: italic;
+    color: #d0d9c8;
+    margin-bottom: 20px;
+    font-weight: 300;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.about-hero .hero-description {
+    max-width: 600px;
+    font-size: 17px;
+    color: #eeeeee;
+    line-height: 1.6;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =========================
+OUR STORY SECTION
+========================= */
+.our-story {
+    padding: 120px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background-color: #f8f7f2;
+}
+
+.story-image img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+
+.story-content {
+    max-width: 600px;
+}
+
+.story-content h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.story-content p {
+    margin-bottom: 20px;
+    color: #5d665d;
+    line-height: 1.8;
+}
+
+/* =========================
+OUR TEAM SECTION
+========================= */
+.our-team {
+    padding: 100px 7%;
+    background-color: white;
+}
+
+.our-team .section-heading {
+    max-width: 700px;
+    margin-bottom: 60px;
+}
+
+.our-team .section-heading p {
+    color: #687068;
+    margin-top: 10px;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.team-card {
+    background-color: #f8f7f2;
+    padding: 50px 30px;
+    text-align: center;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+.team-photo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 25px;
+    background-color: #71845f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 40px;
+}
+
+.team-card h3 {
+    font-size: 14px;
+    color: #71845f;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.team-name {
+    font-size: 18px;
+    color: #263326;
+    font-weight: 600;
+}
+
+/* ==================================================
+PROJECTS BRIDGE (CTA KE HALAMAN PROJECTS)
+================================================== */
+.projects-bridge {
+    padding: 80px 7%;
+    background-color: #eef0e9;
+    text-align: center;
+}
+
+.bridge-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.projects-bridge h2 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.projects-bridge p {
+    color: #687068;
+    font-size: 15px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.projects-bridge .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #71845f;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.projects-bridge .btn:hover {
+    background-color: #566747;
+}
+
+/* =========================
+RESPONSIVE ABOUT PAGE
+========================= */
+@media (max-width: 900px) {
+    .about-hero h1 { font-size: 52px; }
+    .our-story { grid-template-columns: 1fr; gap: 40px; padding: 80px 7%; }
+    .story-image img { height: 400px; }
+    .team-container { grid-template-columns: 1fr; }
+    .story-content h2 { font-size: 32px; }
+}
+
+@media (max-width: 600px) {
+    .about-hero { min-height: 60vh; padding: 80px 6% 60px; }
+    .about-hero h1 { font-size: 42px; }
+    .hero-tagline { font-size: 15px; }
+    .our-story { padding: 60px 6%; }
+    .story-image img { height: 300px; }
+    .our-team, .projects-bridge { padding: 60px 6%; }
+    .projects-bridge h2 { font-size: 28px; }
+}
+
+/* =========================
+SERVICES HERO SECTION
+========================= */
+.services-hero {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 7% 80px;
+    text-align: center;
+    background-image: linear-gradient(rgba(25, 35, 25, 0.65), rgba(25, 35, 25, 0.65)), url('Image/image1.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.services-hero-content {
+    max-width: 800px;
+}
+
+.services-hero h1 {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.services-hero .hero-tagline {
+    font-size: 18px;
+    color: #d0d9c8;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* =========================
+SERVICES SECTION
+========================= */
+.services-section {
+    padding: 120px 7%;
+    background-color: #f8f7f2;
+}
+
+.services-section .section-heading {
+    max-width: 700px;
+    margin-bottom: 60px;
+}
+
+.services-section .section-heading p {
+    color: #687068;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* =========================
+SERVICES CONTAINER (GRID)
+========================= */
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* =========================
+SERVICE CARD
+========================= */
+.service-card {
+    background-color: white;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* =========================
+SERVICE IMAGE
+========================= */
+.service-image {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.08);
+}
+
+/* =========================
+SERVICE INFO
+========================= */
+.service-info {
+    padding: 35px 30px;
+}
+
+.service-number {
+    font-size: 13px;
+    color: #71845f;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.service-info h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #263326;
+    line-height: 1.3;
+}
+
+.service-info p {
+    color: #687068;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =========================
+RESPONSIVE SERVICES
+========================= */
+@media (max-width: 900px) {
+    .services-hero h1 { font-size: 52px; }
+    .services-container { grid-template-columns: repeat(2, 1fr); }
+    .services-section { padding: 80px 7%; }
+}
+
+@media (max-width: 600px) {
+    .services-hero { min-height: 50vh; padding: 80px 6% 60px; }
+    .services-hero h1 { font-size: 42px; }
+    .services-hero .hero-tagline { font-size: 15px; }
+    .services-container { grid-template-columns: 1fr; }
+    .services-section { padding: 60px 6%; }
+    .service-image { height: 240px; }
+    .service-info { padding: 25px 20px; }
+    .service-info h3 { font-size: 20px; }
+}
+
+/* =========================
+PROJECTS HERO SECTION
+========================= */
+.projects-hero {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 7% 80px;
+    text-align: center;
+    background-image: linear-gradient(rgba(25, 35, 25, 0.65), rgba(25, 35, 25, 0.65)), url('Image/image1.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.projects-hero-content {
+    max-width: 800px;
+}
+
+.projects-hero h1 {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.projects-hero .hero-tagline {
+    font-size: 18px;
+    color: #d0d9c8;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* =========================
+PROJECTS SECTION
+========================= */
+.projects-section {
+    padding: 120px 7%;
+    background-color: #f8f7f2;
+}
+
+.projects-section .section-heading {
+    max-width: 700px;
+    margin-bottom: 60px;
+}
+
+.projects-section .section-heading p {
+    color: #687068;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* =========================
+PROJECTS CONTAINER (GRID)
+========================= */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* =========================
+PROJECT CARD
+========================= */
+.project-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease; 
+    border: 1px solid #e5e7e1; 
+}
+
+/* Warna teks agar mirip hijau logo/brand */
+.project-card .project-category {
+    color: #71845f; /* Hijau brand */
+}
+
+.project-card .project-info h3 {
+    color: #263326; /* Hitam kehijauan gelap */
+    transition: color 0.3s ease;
+}
+
+.project-card .project-info p {
+    color: #5d6b5d; /* Abu-abu kehijauan */
+}
+
+/* === EFEK SAAT HOVER === */
+.project-card:hover {
+    /* Hijau brand dengan opacity 15% (lebih terasa dari 8%) */
+    background-color: rgba(113, 132, 95, 0.15); 
+    
+    /* Kartu naik sedikit ke atas */
+    transform: translateY(-5px); 
+    
+    /* Bayangan menebal agar terlihat melayang */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08); 
+}
+
+/* Judul jadi lebih tegas saat di-hover */
+.project-card:hover .project-info h3 {
+    color: #1a241a; /* Hitam lebih pekat */
+}
+
+/* =========================
+PROJECT IMAGE (AUTO SLIDESHOW)
+========================= */
+.project-image {
+    width: 100%;
+    height: 280px; /* Sesuaikan tinggi kartu */
+    overflow: hidden;
+    position: relative; /* Penting untuk menumpuk gambar */
+}
+
+/* Gaya untuk semua gambar di dalam slideshow */
+.project-image .slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: absolute; /* Menumpuk gambar di posisi yang sama */
+    top: 0;
+    left: 0;
+    opacity: 0; /* Sembunyikan semua gambar secara default */
+    transition: opacity 1s ease-in-out; /* Efek fade halus selama 1 detik */
+}
+
+/* Hanya gambar dengan class 'active' yang akan terlihat */
+.project-image .slide.active {
+    opacity: 1;
+}
+
+/* =========================
+PROJECT INFO
+========================= */
+.project-info {
+    padding: 35px 30px;
+}
+
+.project-category {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #687068;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.project-info h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #263326;
+    line-height: 1.3;
+}
+
+.project-info p {
+    color: #687068;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =========================
+RESPONSIVE PROJECTS
+========================= */
+@media (max-width: 900px) {
+    .projects-hero h1 { font-size: 52px; }
+    .projects-container { grid-template-columns: repeat(2, 1fr); }
+    .projects-section { padding: 80px 7%; }
+}
+
+@media (max-width: 600px) {
+    .projects-hero { min-height: 50vh; padding: 80px 6% 60px; }
+    .projects-hero h1 { font-size: 42px; }
+    .projects-hero .hero-tagline { font-size: 15px; }
+    .projects-container { grid-template-columns: 1fr; }
+    .projects-section { padding: 60px 6%; }
+    .project-image { height: 240px; }
+    .project-info { padding: 25px 20px; }
+    .project-info h3 { font-size: 20px; }
+}
+
+/* ==================================================
+SERVICE REQUEST HERO SECTION (SAMAKAN DENGAN SERVICES & PROJECTS)
+================================================== */
+.request-hero {
+    min-height: 60vh; /* ← Samakan dengan Services/Projects */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 7% 80px; /* ← Samakan padding */
+    text-align: center;
+    background-image: linear-gradient(rgba(25, 35, 25, 0.65), rgba(25, 35, 25, 0.65)), url('Image/image1.jpg');
+    background-size: cover;
+    background-position: center; /* ← Pastikan center, bukan bottom */
+    color: white;
+}
+
+.request-hero-content {
+    max-width: 800px;
+}
+
+.request-hero .section-label {
+    color: #d0d9c8;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.request-hero h1 {
+    font-size: 64px; /* ← Samakan dengan Services/Projects */
+    line-height: 1.1;
+    margin-bottom: 20px; /* ← Samakan margin */
+    letter-spacing: -1px;
+    font-weight: 700;
+}
+
+.request-hero p {
+    font-size: 18px; /* ← Samakan dengan Services/Projects */
+    color: #d0d9c8; /* ← Samakan warna */
+    font-weight: 300;
+    font-style: italic; /* ← Tambahkan italic seperti Services/Projects */
+    max-width: 600px; /* ← Samakan max-width */
+    margin: 0 auto; /* ← Pastikan center */
+    line-height: 1.5;
+}
+
+/* ==================================================
+REQUEST SECTION (COMPACT)
+================================================== */
+.request-section {
+    padding: 40px 7% 60px;
+    background-color: #f8f7f2;
+}
+
+.request-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.request-heading {
+    max-width: 700px;
+    margin-bottom: 20px;
+}
+
+.request-heading h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.request-heading p {
+    color: #687068;
+    font-size: 14px;
+}
+
+/* ==================================================
+COMPACT FORM LAYOUT (1 KARTU BESAR)
+================================================== */
+.compact-form {
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #e5e7e1;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+}
+
+/* Bagian Atas: 2 Kolom (Personal & Property) */
+.compact-form-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e7e1;
+}
+
+.compact-col h3,
+.compact-form-bottom h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #263326;
+    border-bottom: 2px solid #71845f;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+/* Bagian Bawah: Full Width (Project) */
+.compact-form-bottom {
+    margin-bottom: 15px;
+}
+
+/* ==================================================
+FORM FIELDS (COMPACT)
+================================================== */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #263326;
+    margin-bottom: 4px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d8dcd5;
+    background-color: #fafbf8;
+    color: #263326;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: 0.3s;
+    border-radius: 4px;
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #71845f;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(113, 132, 95, 0.1);
+}
+
+.form-submit {
+    text-align: right;
+    margin-top: 5px;
+}
+
+.form-submit .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 10px 22px;
+    font-size: 13px;
+}
+
+/* ==================================================
+PREVIEW MODAL (COMPACT)
+================================================== */
+.preview-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.preview-modal.active {
+    display: flex;
+}
+
+.preview-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(20, 28, 20, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.preview-box {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background-color: white;
+    padding: 25px;
+    z-index: 1;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e7e1;
+}
+
+.preview-header h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-top: 8px;
+}
+
+.preview-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: #eef0e9;
+    color: #263326;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-close:hover {
+    background-color: #dfe4da;
+}
+
+.preview-content {
+    padding: 15px 0;
+}
+
+.preview-group {
+    margin-bottom: 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e7e1;
+}
+
+.preview-group:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.preview-group h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #71845f;
+}
+
+.preview-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f1ed;
+}
+
+.preview-item:last-child {
+    border-bottom: none;
+}
+
+.preview-item span {
+    font-size: 12px;
+    color: #737a73;
+}
+
+.preview-item strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: #263326;
+    word-break: break-word;
+}
+
+.preview-item.preview-description {
+    display: block;
+}
+
+.preview-description span {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.preview-description p {
+    margin: 0;
+    padding: 10px;
+    background-color: #f8f9f6;
+    color: #4f574f;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    border-radius: 4px;
+}
+
+.preview-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7e1;
+}
+
+.preview-btn {
+    padding: 10px 18px;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 4px;
+}
+
+.preview-btn.secondary {
+    background-color: #eef0e9;
+    color: #263326;
+}
+
+.preview-btn.secondary:hover {
+    background-color: #dfe4da;
+}
+
+.preview-btn.primary {
+    background-color: #71845f;
+    color: white;
+}
+
+.preview-btn.primary:hover {
+    background-color: #566747;
+}
+
+/* ==================================================
+RESPONSIVE COMPACT
+================================================== */
+@media (max-width: 900px) {
+    .request-hero h1 { font-size: 38px; }
+    .request-heading h2 { font-size: 28px; }
+    
+    .compact-form { padding: 22px 18px; }
+    .compact-form-top { 
+        grid-template-columns: 1fr; 
+        gap: 18px; 
+        padding-bottom: 18px; 
+        margin-bottom: 18px; 
+    }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-field.full-width { grid-column: auto; }
+    
+    .preview-box { padding: 20px; max-width: 90%; }
+    .preview-item { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (max-width: 600px) {
+    .request-hero { min-height: 35vh; padding: 40px 6% 30px; }
+    .request-hero h1 { font-size: 30px; }
+    .request-hero p { font-size: 13px; }
+    .request-section { padding: 30px 6% 50px; }
+    .request-heading h2 { font-size: 24px; }
+    
+    .compact-form { padding: 18px 15px; }
+    .form-submit { text-align: left; }
+    .form-submit .btn { width: 100%; }
+    
+    .preview-modal { padding: 12px; }
+    .preview-box { padding: 18px 15px; max-height: 90vh; }
+    .preview-header h2 { font-size: 20px; }
+    .preview-actions { flex-direction: column; }
+    .preview-btn { width: 100%; }
+}
+
+/* ==================================================
+FLOATING WHATSAPP BUTTON
+================================================== */
+.floating-wa {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25D366; /* Warna Hijau Resmi WhatsApp */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 9999; /* Pastikan selalu di paling atas */
+    transition: all 0.3s ease;
+    animation: wa-pulse 2s infinite; /* Efek berdenyut */
+}
+
+.floating-wa:hover {
+    transform: scale(1.1); /* Membesar sedikit saat di-hover */
+    background-color: #20bd5a;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+    animation: none; /* Hentikan denyut saat di-hover */
+}
+
+/* Keyframes untuk efek berdenyut */
+@keyframes wa-pulse {
+    0% { 
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); 
+    }
+    70% { 
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); 
+    }
+    100% { 
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); 
+    }
+}
+
+/* Responsive untuk Mobile */
+@media (max-width: 600px) {
+    .floating-wa {
+        bottom: 20px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+    }
+}
+
+/* ==================================================
+SITE FOOTER (3 KOLOM + BOTTOM BAR) - COMPACT
+================================================== */
+.site-footer {
+    background-color: #182218;
+    color: white;
+    padding: 45px 7% 20px; /* ← Dikurangi dari 70px ke 45px */
+}
+
+/* Bagian Atas: Grid 3 Kolom */
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.4fr;
+    gap: 40px; /* ← Dikurangi dari 50px */
+    padding-bottom: 28px; /* ← Dikurangi dari 45px */
+    border-bottom: 1px solid #394339;
+}
+
+/* Brand */
+.footer-brand h3 {
+    font-size: 22px; /* ← Dikurangi dari 26px */
+    margin-bottom: 8px; /* ← Dikurangi dari 12px */
+    letter-spacing: 0.5px;
+}
+
+.footer-brand p {
+    color: #aeb6aa;
+    font-size: 14px;
+    max-width: 320px;
+}
+
+/* Heading Kolom */
+.footer-col h4 {
+    font-size: 15px; /* ← Dikurangi dari 16px */
+    color: #9fb08a;
+    margin-bottom: 15px; /* ← Dikurangi dari 22px */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* List Links */
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 8px; /* ← Dikurangi dari 12px */
+}
+
+.footer-col ul a {
+    text-decoration: none;
+    color: #c4ccc0;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-col ul a:hover {
+    color: #ffffff;
+}
+
+/* Contact List (dengan icon) */
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-contact li i {
+    color: #9fb08a;
+    font-size: 15px; /* ← Dikurangi dari 16px */
+    margin-top: 2px;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.footer-contact li a {
+    color: #c4ccc0;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+/* Bottom Bar */
+.footer-bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px; /* ← Dikurangi dari 22px */
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-copyright {
+    color: #899189;
+    font-size: 13px;
+}
+
+.footer-developer {
+    color: #899189;
+    font-size: 13px;
+}
+
+.footer-developer a {
+    color: #9fb08a;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.footer-developer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* ==================================================
+RESPONSIVE FOOTER
+================================================== */
+@media (max-width: 900px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px; /* ← Dikurangi */
+    }
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 35px 6% 18px; /* ← Dikurangi dari 50px */
+    }
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 25px; /* ← Dikurangi dari 35px */
+    }
+    .footer-bottom-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

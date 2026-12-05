@@ -1,0 +1,191 @@
+/* ==================================================
+PRINT STYLES - GLOBAL
+Dipakai saat user menekan Ctrl+P / Print
+================================================== */
+@media print {
+    /* Pengaturan Kertas A4 */
+    @page {
+        size: A4 portrait;
+        margin: 15mm 20mm;
+    }
+
+    /* Reset Body untuk Print */
+    body {
+        background-color: white !important;
+        color: black !important;
+        font-family: 'Arial', sans-serif;
+        font-size: 11pt;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Sembunyikan elemen yang tidak perlu dicetak */
+    .no-print,
+    .dashboard-header,
+    .horizontal-nav,
+    .nav-dropdown,
+    .form-container,
+    .filter-button,
+    .add-transaction-button,
+    .add-project-button,
+    .save-button,
+    .cancel-button,
+    .back-button,
+    .action-buttons,
+    .action-btn,
+    .modal-overlay,
+    .modal-overlay-stacked,
+    .balance-status,
+    .alert,
+    .logout-link,
+    .project-tools,
+    .project-search,
+    .project-filter,
+    .jd-footer,
+    .popup-actions,
+    button[type="button"],
+    button[type="submit"],
+    .add-row-button,
+    .delete-row-btn,
+    .project-header {
+        display: none !important;
+    }
+
+    /* Tampilkan Header Cetak (hanya muncul saat print) */
+    .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #000;
+    }
+
+    .print-header .company-name {
+        font-size: 18pt;
+        font-weight: bold;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+    }
+
+    .print-header .report-title {
+        font-size: 14pt;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .print-header .report-period {
+        font-size: 11pt;
+        color: #333;
+        margin-bottom: 0;
+    }
+
+    /* Sesuaikan Container */
+    .dashboard-container,
+    .project-detail-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Sesuaikan Tabel */
+    table {
+        width: 100% !important;
+        border-collapse: collapse;
+        page-break-inside: auto;
+    }
+
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    th, td {
+        padding: 6px 8px !important;
+        font-size: 10pt !important;
+        border: 1px solid #ccc !important;
+        color: black !important;
+        background-color: white !important;
+    }
+
+    th {
+        background-color: #f0f0f0 !important;
+        font-weight: bold;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Pertahankan warna background untuk baris total/kategori */
+    .total-row,
+    .total-row td {
+        background-color: #e7eee2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Pertahankan warna teks negatif */
+    .text-negative {
+        color: #b94a48 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Project Detail: Information Grid jadi 1 kolom saat print */
+    .information-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    /* Project Summary: pertahankan styling */
+    .summary-vertical-item {
+        padding: 8px 0 !important;
+    }
+
+    .summary-vertical-highlight {
+        background-color: #f8f7f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Hapus shadow dan border radius saat print */
+    .project-information,
+    .project-summary,
+    .project-transactions,
+    .journal-table-container,
+    .transaction-table-container {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 10px !important;
+        margin-bottom: 15px !important;
+        page-break-inside: avoid;
+    }
+
+    /* Judul section tetap muncul */
+    .project-header h2,
+    .information-header h2,
+    .summary-header h2,
+    .transaction-header h2 {
+        font-size: 14pt !important;
+        margin-bottom: 10px !important;
+        color: black !important;
+    }
+
+    /* Footer cetak (tanggal cetak) */
+    .print-footer {
+        display: block !important;
+        margin-top: 30px;
+        padding-top: 10px;
+        border-top: 1px solid #ccc;
+        font-size: 9pt;
+        color: #666;
+        text-align: right;
+    }
+}
+
+/* =========================================
+   HEADER & FOOTER CETAK - DISEMBUNYIKAN DI LAYAR NORMAL
+   ========================================= */
+.print-header,
+.print-footer {
+    display: none !important;
+}

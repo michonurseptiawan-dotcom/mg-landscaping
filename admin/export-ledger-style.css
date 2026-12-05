@@ -1,0 +1,260 @@
+/* ==================================================
+GENERAL RESET & BASE
+================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* ==================================================
+CONTAINER UTAMA (Simulasi Kertas A4)
+================================================== */
+.export-container {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 30px auto;
+    background-color: white;
+    padding: 30px 40px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* ==================================================
+ACTION BAR
+================================================== */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #71845f;
+}
+
+.btn-print, .btn-back {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-print { background-color: #2980b9; color: white; }
+.btn-print:hover { background-color: #1f6391; }
+
+.btn-back { background-color: #71845f; color: white; }
+.btn-back:hover { background-color: #566747; }
+
+/* ==================================================
+REPORT HEADER
+================================================== */
+.report-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.report-header h1 {
+    font-size: 24px;
+    color: #263326;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.report-header h2 {
+    font-size: 16px;
+    color: #71845f;
+    font-weight: normal;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.report-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #555;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 8px 0;
+}
+
+.section-divider {
+    border: 0;
+    border-top: 2px solid #263326;
+    margin: 15px 0 20px 0;
+}
+
+/* ==================================================
+ACCOUNT BLOCKS
+================================================== */
+.account-block {
+    margin-bottom: 25px;
+    /* Mencegah blok akun terpotong di tengah halaman saat print */
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.account-title {
+    font-size: 14px;
+    color: #263326;
+    text-transform: uppercase;
+    border-bottom: 2px solid #71845f;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+.account-category {
+    font-size: 12px;
+    color: #888;
+    font-weight: normal;
+    text-transform: none;
+}
+
+/* ==================================================
+LEDGER TABLE
+================================================== */
+.ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.ledger-table th {
+    background-color: #f2f3ef;
+    color: #263326;
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 2px solid #263326;
+    font-weight: bold;
+}
+
+.ledger-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    vertical-align: top;
+}
+
+.text-right { text-align: right; }
+
+.trans-desc {
+    font-size: 10px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Footer Tabel (Total per Akun) */
+.ledger-table tfoot tr {
+    background-color: #f8f9fa;
+    font-weight: bold;
+}
+
+.ledger-table tfoot td {
+    padding: 8px;
+    border-top: 2px solid #263326;
+    border-bottom: none;
+    font-size: 12px;
+}
+
+/* ==================================================
+EMPTY STATE
+================================================== */
+.empty-state {
+    text-align: center;
+    padding: 40px 0;
+    color: #888;
+    font-style: italic;
+}
+
+/* ==================================================
+REPORT FOOTER / SIGNATURE
+================================================== */
+.report-footer {
+    margin-top: 40px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.signature-box {
+    text-align: center;
+    width: 200px;
+    font-size: 12px;
+}
+
+.signature-line {
+    margin-top: 50px;
+    border-top: 1px solid #333;
+    padding-top: 5px;
+    font-weight: bold;
+}
+
+/* ==================================================
+PRINT OPTIMIZATION
+================================================== */
+@media print {
+    body {
+        background-color: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .export-container {
+        width: 100%;
+        margin: 0;
+        padding: 15px 30px;
+        box-shadow: none;
+        min-height: auto;
+    }
+
+    .no-print { display: none !important; }
+
+    /* Paksa warna background saat print */
+    .ledger-table th { background-color: #f2f3ef !important; -webkit-print-color-adjust: exact; }
+    .ledger-table tfoot tr { background-color: #f8f9fa !important; -webkit-print-color-adjust: exact; }
+
+    /* Hindari pemotongan baris tabel */
+    table, tr, td, th { page-break-inside: avoid; }
+}
+
+/* ==================================================
+BUTTON CANCEL (Style Seragam untuk Semua Halaman)
+================================================== */
+.btn-cancel {
+    padding: 10px 24px;
+    background-color: white;
+    color: #263326;
+    border: 1px solid #d5d8d1;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+    background-color: #f8f7f2;
+    border-color: #b0b5a8;
+    color: #263326;
+}
+
+.btn-cancel i {
+    font-size: 13px;
+}
