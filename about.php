@@ -66,23 +66,28 @@ OUR TEAM SECTION
         <p><?php echo ($lang == 'id') ? 'Didukung oleh tenaga ahli berpengalaman di bidangnya.' : 'Supported by experienced professionals in their fields.'; ?></p>
     </div>
     <div class="team-container">
+        <!-- Team 1: Director -->
         <div class="team-card">
             <div class="team-photo">
-                <i class="fa-solid fa-user"></i>
+                <img src="Image/team1.jpeg" alt="Wandani, SP">
             </div>
             <h3><?php echo ($lang == 'id') ? 'Direktur' : 'Director'; ?></h3>
             <p class="team-name">Wandani, SP</p>
         </div>
+
+        <!-- Team 2: Project Manager -->
         <div class="team-card">
             <div class="team-photo">
-                <i class="fa-solid fa-user"></i>
+                <img src="Image/team2.jpeg" alt="Jatmiko">
             </div>
             <h3><?php echo ($lang == 'id') ? 'Manajer Proyek & Koordinator' : 'Project & Coordinator Manager'; ?></h3>
             <p class="team-name">Jatmiko</p>
         </div>
+
+        <!-- Team 3: Landscape Architect -->
         <div class="team-card">
             <div class="team-photo">
-                <i class="fa-solid fa-user"></i>
+                <img src="Image/team3.jpeg" alt="Sandra, SP">
             </div>
             <h3><?php echo ($lang == 'id') ? 'Arsitek Lanskap' : 'Landscape Architect'; ?></h3>
             <p class="team-name">Sandra, SP</p>
