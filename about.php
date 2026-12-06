@@ -10,16 +10,11 @@ HERO SECTION
     <div class="about-hero-content">
         <span class="section-label">WHO WE ARE</span>
         <h1><?php echo ($lang == 'id') ? 'Tentang Kami' : 'About Us'; ?></h1>
-        <p class="hero-tagline">
-            <?php echo ($lang == 'id') 
-                ? 'Desain & Pembangunan Lanskap' 
-                : 'Landscape Design and Build'; 
-            ?>
-        </p>
+
         <p class="hero-description">
             <?php echo ($lang == 'id') 
-                ? 'Kami berdedikasi untuk mengubah ruang luar ruangan menjadi lanskap yang menakjubkan, fungsional, dan berkelanjutan.' 
-                : 'We are passionate about transforming outdoor spaces into breathtaking, functional, and sustainable landscapes.'; 
+                ? 'Layanan desain dan pembangunan lanskap profesional. Kami mengubah setiap ruang menjadi lingkungan yang memukau, fungsional, dan mencerminkan visi unik Anda.' 
+                : 'Professional landscape design and build services. We transform every space into stunning, functional environments that reflect your unique vision.'; 
             ?>
         </p>
     </div>

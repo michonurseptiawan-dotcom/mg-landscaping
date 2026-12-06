@@ -454,9 +454,9 @@ ABOUT HERO SECTION
     font-size: 17px;
     color: #eeeeee;
     line-height: 1.6;
-    margin: 0 auto;
+    margin-left: auto;
+    margin-right: auto;
 }
-
 
 /* =========================
 OUR STORY SECTION
