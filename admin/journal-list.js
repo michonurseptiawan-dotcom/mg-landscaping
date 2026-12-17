@@ -7,11 +7,9 @@ Fungsi: Menampilkan modal detail jurnal & popup edit
 function showJournalDetail(journalId) {
     const modal = document.getElementById("journalDetailModal");
     const content = document.getElementById("journalDetailContent");
-    
     // Tampilkan modal
     modal.style.display = "flex";
     content.innerHTML = "<p>Loading...</p>";
-    
     // Load detail via fetch (AJAX)
     fetch("get-journal-detail.php?id=" + journalId)
         .then(response => response.text())
@@ -29,76 +27,26 @@ function closeJournalDetail() {
     document.getElementById("journalDetailModal").style.display = "none";
 }
 
-// Fungsi untuk membuka popup edit transaksi
+// ✅ DIUBAH: Dari AJAX fetch menjadi redirect ke halaman standalone
+// Fungsi untuk membuka edit transaksi (REDIRECT, bukan modal)
 function openEditPopup(journalId) {
-    const editModal = document.getElementById("editTransactionModal");
-    const editContent = document.getElementById("editTransactionContent");
-    
-    // Tampilkan modal edit
-    editModal.style.display = "flex";
-    editContent.innerHTML = "<p>Loading...</p>";
-    
-    // Load form edit via fetch
-    fetch("get-transaction-edit-form.php?journal_id=" + journalId)
-        .then(response => response.text())
-        .then(html => {
-            editContent.innerHTML = html;
-            // Attach event listener untuk form submit
-            attachEditFormSubmitHandler();
-        })
-        .catch(error => {
-            editContent.innerHTML = "<p style='color: red;'>Error loading edit form.</p>";
-            console.error("Error:", error);
-        });
+    // Langsung redirect ke halaman edit-transaction.php
+    // Tambahkan parameter return_to=general-journal agar setelah save kembali ke sini
+    window.location.href = 'get-transaction-edit-form.php?journal_id=' + journalId + '&return_to=general-journal';
 }
 
-// Fungsi untuk menutup popup edit
+// Fungsi untuk menutup popup edit (masih ada untuk kompatibilitas, tapi tidak dipakai lagi)
 function closeEditPopup() {
     document.getElementById("editTransactionModal").style.display = "none";
 }
 
-// Fungsi untuk attach event listener ke form edit
-function attachEditFormSubmitHandler() {
-    const form = document.getElementById("editTransactionForm");
-    if (form) {
-        form.addEventListener("submit", function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(form);
-            
-            fetch("update-transaction.php", {
-                method: "POST",
-                body: formData
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    // Tutup popup edit
-                    closeEditPopup();
-                    // Refresh modal detail
-                    const journalId = formData.get("journal_id");
-                    showJournalDetail(journalId);
-                    // Refresh halaman General Journal setelah 1 detik
-                    setTimeout(() => {
-                        location.reload();
-                    }, 1000);
-                } else {
-                    alert("Error: " + data.message);
-                }
-            })
-            .catch(error => {
-                alert("Error: " + error.message);
-                console.error("Error:", error);
-            });
-        });
-    }
-}
+// ✅ DIHAPUS: Fungsi attachEditFormSubmitHandler() tidak diperlukan lagi
+// karena sekarang edit dilakukan di halaman standalone, bukan di modal
 
 // Tutup modal saat klik di luar
 window.onclick = function(event) {
     const modal = document.getElementById("journalDetailModal");
     const editModal = document.getElementById("editTransactionModal");
-    
     if (event.target === modal) {
         closeJournalDetail();
     }
@@ -110,16 +58,13 @@ window.onclick = function(event) {
 /* ==================================================
 FUNGSI: EDIT JURNAL MANUAL (POPUP)
 ================================================== */
-
 // Fungsi untuk membuka popup edit jurnal manual
 function openManualEditPopup(journalId) {
     const modal = document.getElementById("editManualJournalModal");
     const content = document.getElementById("editManualJournalContent");
-    
     // Tampilkan modal
     modal.style.display = "flex";
     content.innerHTML = "<p>Loading...</p>";
-    
     // Load form edit via fetch (baris sudah di-render langsung dari PHP)
     fetch("get-manual-journal-edit-form.php?journal_id=" + journalId)
         .then(response => response.text())
@@ -140,12 +85,9 @@ function openManualEditPopup(journalId) {
 function attachManualEditFormSubmitHandler(journalId) {
     const form = document.getElementById("editManualJournalForm");
     if (!form) return;
-
     form.addEventListener("submit", function(e) {
         e.preventDefault();
-        
         const formData = new FormData(form);
-        
         fetch("update-manual-journal.php", {
             method: "POST",
             body: formData
@@ -181,11 +123,9 @@ function closeManualEditPopup() {
 function addManualEditRow(accountId = '', debit = '', credit = '') {
     const tbody = document.getElementById("manualEditLinesBody");
     if (!tbody) return;
-
     const tr = document.createElement("tr");
     const rowId = Date.now(); // Unique ID untuk baris
     tr.id = "manual-row-" + rowId;
-
     let accountOptions = '<option value="">-- Select Account --</option>';
     if (typeof accountsData !== 'undefined') {
         accountsData.forEach(acc => {
@@ -193,7 +133,6 @@ function addManualEditRow(accountId = '', debit = '', credit = '') {
             accountOptions += `<option value="${acc.id}" ${selected}>${acc.code} - ${acc.name} (${acc.category})</option>`;
         });
     }
-
     tr.innerHTML = `
         <td>
             <select name="account_id[]" class="account-select" required>
@@ -227,20 +166,16 @@ function deleteManualEditRow(rowId) {
 function calculateManualEditTotals() {
     let totalDebit = 0;
     let totalCredit = 0;
-
     document.querySelectorAll("#manualEditLinesBody .debit-input").forEach(input => {
         totalDebit += parseFloat(input.value) || 0;
     });
     document.querySelectorAll("#manualEditLinesBody .credit-input").forEach(input => {
         totalCredit += parseFloat(input.value) || 0;
     });
-
     document.getElementById("manualEditTotalDebit").innerHTML = "<strong>Rp " + totalDebit.toLocaleString('id-ID') + "</strong>";
     document.getElementById("manualEditTotalCredit").innerHTML = "<strong>Rp " + totalCredit.toLocaleString('id-ID') + "</strong>";
-
     const statusDiv = document.getElementById("manualEditBalanceStatus");
     const saveBtn = document.getElementById("manualEditSaveBtn");
-
     if (totalDebit === 0 && totalCredit === 0) {
         statusDiv.className = "balance-status unbalanced";
         statusDiv.innerHTML = "⚠️ Please enter at least one journal line";
